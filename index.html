@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Para Nós Dois 💖</title>
+  <meta name="description" content="Um cantinho feito com amor, lembranças e sorrisos. Versão mobile." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💖</text></svg>">
+  <style>
+    :root{ --bg:#0f0f14; --card:#17171f; --muted:#b6b6c2; --text:#fff; --rose:#ff7aa2; --rose-2:#ff3d7b; --accent:#a78bfa; --shadow: 0 10px 30px rgba(0,0,0,.35); --radius: 18px; }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{ margin:0; font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif; background: radial-gradient(900px 500px at -10% 10%, rgba(167,139,250,.10), transparent), var(--bg); color:var(--text); line-height:1.6; }
+    a{color:inherit}
+    .container{max-width:820px;margin:0 auto;padding:18px}
+
+    header{position:sticky; top:0; z-index:10; backdrop-filter:saturate(130%) blur(8px); background: linear-gradient(180deg, rgba(15,15,20,.95), rgba(15,15,20,.72)); border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;gap:12px;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+    .brand .heart{width:26px;height:26px}
+    .nav .actions{display:flex;gap:8px;flex-wrap:wrap; justify-content:flex-end}
+    .btn{padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#ffffff0a;color:#fff;cursor:pointer; font-size:15px}
+    .btn:active{transform:translateY(1px)}
+
+
+    .hero{display:grid;grid-template-columns:1fr;gap:18px;align-items:center;padding:20px 0}
+    .hero-card{background:linear-gradient(180deg, rgba(255,122,162,.10), rgba(255,61,123,.06)); border:1px solid rgba(255,122,162,.25); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow)}
+    .hero h1{font-family:Sacramento, cursive; font-size:44px; margin:0 0 6px}
+    .hero p{color:var(--muted); margin:0}
+    .pulse{width:140px; aspect-ratio:1; margin:auto; position:relative}
+    .pulse svg{position:absolute; inset:0}
+    .ring{position:absolute; inset:0; border-radius:999px; border:3px solid rgba(255,122,162,.4); animation:pop 2.4s ease-out infinite}
+    .ring:nth-child(2){animation-delay:.6s}
+    .ring:nth-child(3){animation-delay:1.2s}
+    @keyframes pop{from{transform:scale(.5);opacity:1} to{transform:scale(1.6);opacity:0}}
+
+  
+    .countdown{display:flex;gap:10px;flex-wrap:wrap; margin-top:12px}
+    .time{flex:1 1 calc(50% - 10px);background:var(--card);border:1px solid rgba(255,255,255,.06); padding:10px 12px; border-radius:12px; text-align:center; min-width:120px}
+    .time .num{font-size:26px; font-weight:700}
+    .time .label{font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:var(--muted)}
+
+    section{margin:32px 0}
+    h2{font-size:24px;margin:0 0 14px}
+
+    
+    .gallery{display:grid;grid-template-columns:repeat(12,1fr); gap:10px}
+    .g-item{grid-column:span 6; border-radius:14px; overflow:hidden; position:relative; border:1px solid rgba(255,255,255,.08)}
+    .g-item img{width:100%;height:100%;object-fit:cover;display:block}
+    .g-item::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent, rgba(0,0,0,.2)); opacity:0; transition:.25s}
+    .g-item:active::after{opacity:1}
+
+    
+    .lightbox{position:fixed; inset:0; display:none; place-items:center; background:rgba(0,0,0,.7); backdrop-filter:blur(4px);}
+    .lightbox.open{display:grid}
+    .lightbox-content{position:relative; max-width:min(96vw,820px); max-height:84vh}
+    .lightbox img{width:100%; height:auto; border-radius:14px; box-shadow:var(--shadow)}
+    .lightbox .close, .lightbox .prev, .lightbox .next{position:absolute; top:50%; transform:translateY(-50%); background:#ffffff15; border:1px solid rgba(255,255,255,.2); padding:12px 14px; border-radius:14px; cursor:pointer}
+    .lightbox .close{top:-18px; right:-18px; transform:none}
+    .lightbox .prev{left:-18px}
+    .lightbox .next{right:-18px}
+
+   
+    .timeline{display:grid; gap:10px}
+    .t-item{display:grid; grid-template-columns:1fr; gap:8px; background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:14px; padding:12px}
+    .t-item time{font-weight:700;color:var(--rose)}
+    .t-item p{margin:0;color:#e9e9ee}
+
+   
+    .letter-card{background:linear-gradient(180deg, rgba(167,139,250,.10), rgba(255,255,255,.02)); border:1px solid rgba(167,139,250,.35); border-radius:var(--radius); padding:18px}
+    .hand{font-family:Sacramento, cursive; font-size:38px}
+    .muted{color:var(--muted)}
+
+
+    .fab{position:fixed; right:14px; bottom:14px; display:flex; flex-direction:column; gap:8px; z-index:20}
+    .fab button{border-radius:999px; border:1px solid rgba(255,255,255,.15); background:#ffffff10; color:#fff; padding:12px 14px; cursor:pointer; box-shadow:var(--shadow)}
+
+    .audio-ctrl{display:inline-flex; align-items:center; gap:8px}
+    canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:50}
+
+
+    @media (min-width: 900px){
+      .hero{grid-template-columns:1.1fr .9fr;gap:28px;padding:38px 0}
+      .hero h1{font-size:64px}
+      .g-item{grid-column:span 4}
+      .t-item{grid-template-columns:120px 1fr}
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <header>
+    <div class="container nav">
+      <div class="brand" aria-label="Marca do casal">
+        <svg class="heart" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 12.572 12 20l-7.5-7.428A5.25 5.25 0 1 1 12 6.35a5.25 5.25 0 1 1 7.5 6.222Z" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#ff7aa2"/><stop offset="1" stop-color="#ff3d7b"/></linearGradient></defs></svg>
+        <span>Nossos 2 Anos</span>
+      </div>
+      <div class="actions">
+        <button class="btn" id="playMusic" aria-label="Tocar música"><span>▶️</span> Música</button>
+        <button class="btn" id="openLetter" aria-label="Abrir carta">💌 Carta</button>
+        <button class="btn" id="burst" aria-label="Soltar confete">🎉</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-card">
+        <h1 id="heroTitle">Dois anos & infinitos momentos</h1>
+        <p class="muted">Feito com amor, só pra você. Aqui tem nossas fotos, nossa linha do tempo e uma carta para você de coração.</p>
+        <div class="countdown" role="group" aria-label="Tempo desde que começamos a namorar">
+          <div class="time"><div class="num" id="days">—</div><div class="label">dias</div></div>
+          <div class="time"><div class="num" id="hours">—</div><div class="label">horas</div></div>
+          <div class="time"><div class="num" id="minutes">—</div><div class="label">min</div></div>
+          <div class="time"><div class="num" id="seconds">—</div><div class="label">seg</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="pulse" aria-hidden="true">
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <svg viewBox="0 0 24 24">
+            <path d="M19.5 12.572 12 20l-7.5-7.428A5.25 5.25 0 1 1 12 6.35a5.25 5.25 0 1 1 7.5 6.222Z" fill="url(#g2)"/>
+            <defs><linearGradient id="g2" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#ff7aa2"/><stop offset="1" stop-color="#ff3d7b"/></linearGradient></defs>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section aria-labelledby="galTitle">
+      <h2 id="galTitle">Nosso Álbum</h2>
+      <div class="gallery" id="gallery">
+        <figure class="g-item"><img loading="lazy" src="img/7C13F6AB-0385-4579-AD4F-27280BF3B21E.jpg" alt="Nós sorrindo"/></figure>
+        <figure class="g-item"><img loading="lazy" src="img/image (1).png" alt="Passeio ao pôr do sol"/></figure>
+        <figure class="g-item"><img loading="lazy" src="img/aaaaaaaaaaa.png" alt="Mãos dadas"/></figure>
+        <figure class="g-item"><img loading="lazy" src="img/aaaaaa.png" alt="Risadas"/></figure>
+        <figure class="g-item"><img loading="lazy" src="img/IMG_1184.jpg" alt="Café da manhã juntos"/></figure>
+        <figure class="g-item"><img loading="lazy" src="img/aa.png" alt="Viagem de casal"/></figure>
+      </div>
+      <div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Visualizar foto">
+        <div class="lightbox-content">
+          <img id="lightboxImg" alt="Foto ampliada"/>
+          <button class="close" id="lbClose" aria-label="Fechar">✖</button>
+          <button class="prev" id="lbPrev" aria-label="Anterior">⟨</button>
+          <button class="next" id="lbNext" aria-label="Próxima">⟩</button>
+        </div>
+      </div>
+    </section>
+
+
+    <section aria-labelledby="timeTitle">
+      <h2 id="timeTitle">Nossa Linha do Tempo</h2>
+      <div class="timeline" id="timeline">
+        <article class="t-item"><time>28/06/2023</time><p>Quando nos conhecemos...</p></article>
+        <article class="t-item"><time>25/09/2023</time><p>O pedido de namoro na escada da escola.</p></article>
+        <article class="t-item"><time>25/12/2025</time><p>O primeiro natal juntos.</p></article>
+        <article class="t-item"><time>2025-02-14</time><p>Um jantar simples, mas com o melhor papo do mundo.</p></article>
+      </div>
+    </section>
+
+    <section aria-labelledby="letterTitle">
+      <h2 id="letterTitle">Uma Carta Pra Você</h2>
+      <div class="letter-card">
+        <p class="hand">Renatinha meu amor,</p>
+        <p id="letter" class="muted" style="min-height: 3.2em"></p>
+        <p class="muted">Com amor, <strong>Seu Palmito</strong> 💞</p>
+      </div>
+    </section>
+  </main>
+
+
+  <div class="fab" aria-label="Atalhos">
+    <button id="scrollTop" title="Voltar ao topo">⬆️</button>
+    <button id="confettiNow" title="Soltar confete">🎊</button>
+  </div>
+
+
+  <audio id="song" src="sings/BK' - Planos (instrumental).mp3" preload="auto" playsinline></audio>
+
+  <script>
+    const START_DATE = new Date('2023-09-25T00:00:00'); 
+    const LOVE_LETTER = `
+      Obrigado por transformar o comum em extraordinário.
+      Esses dois anos me ensinaram que lar é onde você está.
+      Que venham muitos sorrisos, viagens, filmes e abraços longos.
+      Eu te amo tanto que não sei descrever todos esses sentimentos,
+      Você é mais que especial é alguém que sempre sonhei em ter
+      Eu te amo hoje e para todo o sempre.
+    `;
+
+    
+    function updateSince(){
+      const now = new Date();
+      const diff = Math.max(0, now - START_DATE);
+      const d = Math.floor(diff / (1000*60*60*24));
+      const h = Math.floor((diff / (1000*60*60)) % 24);
+      const m = Math.floor((diff / (1000*60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('days').textContent = String(d).padStart(2,'0');
+      document.getElementById('hours').textContent = String(h).padStart(2,'0');
+      document.getElementById('minutes').textContent = String(m).padStart(2,'0');
+      document.getElementById('seconds').textContent = String(s).padStart(2,'0');
+    }
+    setInterval(updateSince, 1000); updateSince();
+
+    
+    const gallery = Array.from(document.querySelectorAll('.g-item img'));
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    const lbClose = document.getElementById('lbClose');
+    const lbPrev = document.getElementById('lbPrev');
+    const lbNext = document.getElementById('lbNext');
+    let currentIndex = 0;
+    function openLB(i){ currentIndex = i; lbImg.src = gallery[i].src; lb.classList.add('open'); }
+    function closeLB(){ lb.classList.remove('open'); }
+    function prev(){ currentIndex = (currentIndex - 1 + gallery.length) % gallery.length; lbImg.src = gallery[currentIndex].src }
+    function next(){ currentIndex = (currentIndex + 1) % gallery.length; lbImg.src = gallery[currentIndex].src }
+    gallery.forEach((img,i)=> img.addEventListener('click', ()=> openLB(i)));
+    lbClose.addEventListener('click', closeLB);
+    lb.addEventListener('click', e=>{ if(e.target===lb) closeLB(); });
+    lbPrev.addEventListener('click', prev);
+    lbNext.addEventListener('click', next);
+    document.addEventListener('keydown', e=>{
+      if(!lb.classList.contains('open')) return;
+      if(e.key==='Escape') closeLB();
+      if(e.key==='ArrowLeft') prev();
+      if(e.key==='ArrowRight') next();
+    });
+    
+    let startX = 0, endX = 0;
+    lb.addEventListener('touchstart', (e)=>{ startX = e.changedTouches[0].clientX; });
+    lb.addEventListener('touchend', (e)=>{
+      endX = e.changedTouches[0].clientX;
+      const dx = endX - startX;
+      if(Math.abs(dx) > 50){ dx < 0 ? next() : prev(); }
+    });
+
+   
+    const letterEl = document.getElementById('letter');
+    const text = LOVE_LETTER.trim();
+    let idx = 0;
+    function type(){
+      if(idx <= text.length){
+        letterEl.textContent = text.slice(0, idx++);
+        setTimeout(type, 28);
+      }
+    }
+    document.getElementById('openLetter').addEventListener('click', ()=>{
+      letterEl.textContent=''; idx=0; type(); window.scrollTo({top:document.getElementById('letterTitle').offsetTop-70, behavior:'smooth'});
+      burstConfetti();
+    });
+
+   
+    const audio = document.getElementById('song');
+    const playBtn = document.getElementById('playMusic');
+    let playing = false;
+    playBtn.addEventListener('click', async ()=>{
+      try{
+        if(!playing){ await audio.play(); playing = true; playBtn.textContent = '⏸️ Pausar'; }
+        else { audio.pause(); playing = false; playBtn.textContent = '▶️ Música'; }
+      }catch(err){ alert('Não consegui tocar o áudio automaticamente. Toque novamente após interação.'); }
+    });
+
+    document.getElementById('scrollTop').addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+    const cvs = document.getElementById('confetti');
+    const ctx = cvs.getContext('2d');
+    let pieces = [];
+    function resize(){ cvs.width = innerWidth; cvs.height = innerHeight }
+    window.addEventListener('resize', resize); resize();
+
+    function spawn(n){
+      const base = innerWidth < 480 ? 80 : innerWidth < 900 ? 120 : 180;
+      n = n || base;
+      for(let i=0;i<n;i++){
+        pieces.push({ x: Math.random()*cvs.width, y: -20, s: 4+Math.random()*6, a: Math.random()*Math.PI*2, v: 1.5+Math.random()*2.5, w: (Math.random()-.5)*0.2 });
+      }
+    }
+    function draw(){
+      ctx.clearRect(0,0,cvs.width,cvs.height);
+      pieces.forEach(p=>{
+        p.y += p.v; p.a += p.w; const w = p.s, h = p.s*0.6;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a);
+        const g = ctx.createLinearGradient(-w, -h, w, h);
+        g.addColorStop(0, 'rgba(255,122,162,.95)');
+        g.addColorStop(1, 'rgba(167,139,250,.95)');
+        ctx.fillStyle = g; ctx.fillRect(-w/2, -h/2, w, h);
+        ctx.restore();
+      });
+      pieces = pieces.filter(p=> p.y < cvs.height+20);
+      requestAnimationFrame(draw);
+    }
+    draw();
+    function burstConfetti(){ spawn(); }
+    document.getElementById('confettiNow').addEventListener('click', burstConfetti);
+    document.getElementById('burst').addEventListener('click', burstConfetti);
+  </script>
+</body>
+</html>
